@@ -69,6 +69,7 @@ const cases = [
   { name: 'a numbered line that continues a blockquote', input: { body: describe({ changed: '> Previous release notes:\n2. I ran the migration.\n\nThe notes are gone.' }) }, fails: [] },
   { name: 'reply phrasing inside a code span that wraps onto the next line', input: { body: describe(), commits: ['Fix rounding\n\nRemoves the `I ran\nchecks` line from the log.'] }, fails: [] },
   { name: 'reply phrasing continuing a quoted line of inline code', input: { body: describe({ changed: '> ```example```\nI checked the result.\n\nThe example is gone.' }) }, fails: [] },
+  { name: 'a wrapped code span inside a list item', input: { body: describe({ changed: '- Removes the `I ran\n  checks` line from the log.' }) }, fails: [] },
   { name: 'a Dependabot pull request without headings', input: { body: 'Bumps actions/checkout from 6 to 7.', user: 'dependabot[bot]', commitAuthor: 'dependabot[bot]', commits: ['Bump actions/checkout\n\nI ran nothing.'] }, fails: [] },
   { name: 'a revert made by GitHub\'s button', input: { body: 'Reverts owner/repo#12', ref: 'revert-12-fix/rounding' }, fails: [] },
 
@@ -89,6 +90,8 @@ const cases = [
   { name: 'reply phrasing between unclosed backticks either side of a fence', input: { body: describe(), commits: ['Fix rounding\n\nAn unmatched `opener.\n```text\n```\nI checked the result.\nAn unmatched `closer.'] }, fails: ['narrates as "I": "I checked"'] },
   { name: 'reply phrasing between unclosed backticks in two list items', input: { body: describe(), commits: ['Fix rounding\n\n- `one\n- I checked two`'] }, fails: ['narrates as "I": "I checked"'] },
   { name: 'reply phrasing after a quoted rule written with asterisks', input: { body: describe({ changed: '> ***\nI checked the result.' }) }, fails: ['narrates as "I": "I checked"'] },
+  { name: 'reply phrasing between unclosed backticks either side of a subheading', input: { body: describe(), commits: ['Fix rounding\n\nDocument the `legacy label.\n### Notes\nI ran `checks`.'] }, fails: ['narrates as "I": "I ran"'] },
+  { name: 'reply phrasing between unclosed backticks either side of a rule', input: { body: describe(), commits: ['Fix rounding\n\nDocument the `legacy label.\n***\nI ran `checks`.'] }, fails: ['narrates as "I": "I ran"'] },
   { name: 'a decision reported as "you"', input: { body: describe({ why: 'You chose scrambled backups by default.' }) }, fails: ['reports a decision as "you" or "we": "You chose"'] },
   { name: 'the requester addressed', input: { body: describe({ why: 'Per your feedback, rounding is fixed.' }) }, fails: ['addresses the requester'] },
   { name: 'narration as "I"', input: { body: describe({ verify: "I ran the job's commands against Postgres 16." }) }, fails: ['narrates as "I": "I ran"'] },

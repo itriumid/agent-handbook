@@ -166,10 +166,11 @@ jobs:
               let fence = null;
               let quoted = false;
               // A line left out of the prose leaves a blank line in its place, so a code span can't
-              // reach across a fence, a quote or a heading.
+              // reach across a fence or a quote.
               const skip = () => proseLines.push({ line: '', section: current });
               const rule = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
               const listItem = /^\s*([-*+]|\d+[.)])\s/;
+              const atxHeading = /^ {0,3}#{1,6}(\s|$)/;
               const countAsContent = (line) => {
                 if (current && !/^---\s*$/.test(line) && !/^\s*- \[[ x]\].*(Merging with|label applied)/i.test(line)) {
                   sections[current] += line.trim();
@@ -215,9 +216,12 @@ jobs:
                 if (quoted) {
                   skip();
                 } else {
-                  // A list item starts a new block, so a code span can't run into it from the line above.
-                  if (listItem.test(line)) skip();
+                  // A code span can't run into a list item from the line above, or into or out of a heading
+                  // or rule, which are one line long.
+                  const oneLineBlock = atxHeading.test(line) || rule.test(line);
+                  if (oneLineBlock || listItem.test(line)) skip();
                   proseLines.push({ line, section: current });
+                  if (oneLineBlock) skip();
                 }
               }
 
