@@ -70,6 +70,7 @@ const cases = [
   { name: 'reply phrasing inside a code span that wraps onto the next line', input: { body: describe(), commits: ['Fix rounding\n\nRemoves the `I ran\nchecks` line from the log.'] }, fails: [] },
   { name: 'reply phrasing continuing a quoted line of inline code', input: { body: describe({ changed: '> ```example```\nI checked the result.\n\nThe example is gone.' }) }, fails: [] },
   { name: 'a wrapped code span inside a list item', input: { body: describe({ changed: '- Removes the `I ran\n  checks` line from the log.' }) }, fails: [] },
+  { name: 'a review tool\'s heading shown as a fenced example', input: { body: describe({ changed: 'The tool used to add:\n\n```md\n## Summary by Reviewer\n```' }) }, fails: [] },
   { name: 'a sentence that mentions a summary', input: { body: describe({ changed: 'The release page shows a summary by area.\n\n## Summary by area\n\nStill prose, lowercase.' }) }, fails: [] },
   { name: 'a Dependabot pull request without headings', input: { body: 'Bumps actions/checkout from 6 to 7.', user: 'dependabot[bot]', commitAuthor: 'dependabot[bot]', commits: ['Bump actions/checkout\n\nI ran nothing.'] }, fails: [] },
   { name: 'a revert made by GitHub\'s button', input: { body: 'Reverts owner/repo#12', ref: 'revert-12-fix/rounding' }, fails: [] },

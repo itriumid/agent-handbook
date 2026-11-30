@@ -155,12 +155,6 @@ jobs:
               const raw = (body || '').replace(/\r\n/g, '\n');
               const text = raw.replace(/<!--[\s\S]*?-->/g, '');
 
-              // Review tools can append their own summary to the description, which would land in the merge
-              // commit as the tool's text. Its markers are HTML comments, so look before they're removed.
-              if (isDescription) {
-                const generated = raw.match(/<!--\s*This is an auto-generated comment\b|^#{1,6}\s+Summary by [A-Z]\w*[ \t]*$/m);
-                if (generated) findings.push(`has a summary a review tool added: "${generated[0].replace(/^<!--\s*/, '')}"`);
-              }
 
               // Fenced blocks open with three or more backticks or tildes and close only on a line of the
               // same character, at least as long, with only whitespace after it. A heading inside one is an example,
@@ -248,6 +242,16 @@ jobs:
               const outsideVerify = isDescription
                 ? strip(proseLines.filter(({ section }) => section !== 'How to verify'))
                 : prose;
+
+              // Review tools can append their own summary to the description, which would land in the merge
+              // commit as the tool's text. Its marker is an HTML comment, so it is looked for in the raw text;
+              // its heading is looked for among the sections, so an example inside a fence doesn't count.
+              if (isDescription) {
+                const marker = raw.match(/<!--\s*This is an auto-generated comment\b/);
+                const heading = Object.keys(sections).find((name) => /^Summary by [A-Z]\w*$/.test(name));
+                if (marker) findings.push('has a summary a review tool added: "This is an auto-generated comment"');
+                else if (heading) findings.push(`has a summary a review tool added: "## ${heading}"`);
+              }
 
               if (isDescription) {
                 for (const heading of ['Why', 'What changed', 'How to verify']) {

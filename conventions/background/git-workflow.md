@@ -138,7 +138,9 @@ requests were merging without the template's headings and with design-review nar
 The check matches phrasings, not pronouns: "you chose", "I ran", "as agreed", "scored 32/40",
 "worth knowing", a missing or empty heading, an unticked box. A bare "you", "we" or "our" is
 never flagged. It is too often the product's user, a quoted label ("How we work") or the
-organization speaking as itself. Text in code, quotes, blockquotes and comments is skipped.
+organization speaking as itself. Text in code, quotes, blockquotes and comments is skipped,
+with one exception: the marker a review tool wraps around its summary is an HTML comment, and the
+check looks for it.
 
 Review tools are a second way the same thing happens. Some append a summary of the change to
 the description itself, under a heading such as "Summary by" and the tool's name. It reads as
