@@ -140,6 +140,12 @@ The check matches phrasings, not pronouns: "you chose", "I ran", "as agreed", "s
 never flagged. It is too often the product's user, a quoted label ("How we work") or the
 organization speaking as itself. Text in code, quotes, blockquotes and comments is skipped.
 
+Review tools are a second way the same thing happens. Some append a summary of the change to
+the description itself, under a heading such as "Summary by" and the tool's name. It reads as
+the author's text in the merge commit, and the check fails a description carrying one. The lasting
+fix is the tool's own setting that keeps its summary in its comment; the check only stops a
+summary from merging when that setting is missed.
+
 It was tuned against a few hundred real pull requests and about a thousand commits. It caught
 four in five of the descriptions that broke the rule, and flagged nothing that followed it. What
 it misses needs reading: "the owner asked for" as a Why, a team's "our" in its own prose. That
