@@ -71,6 +71,8 @@ const cases = [
   { name: 'reply phrasing continuing a quoted line of inline code', input: { body: describe({ changed: '> ```example```\nI checked the result.\n\nThe example is gone.' }) }, fails: [] },
   { name: 'a wrapped code span inside a list item', input: { body: describe({ changed: '- Removes the `I ran\n  checks` line from the log.' }) }, fails: [] },
   { name: 'a review tool\'s heading shown as a fenced example', input: { body: describe({ changed: 'The tool used to add:\n\n```md\n## Summary by Reviewer\n```' }) }, fails: [] },
+  { name: 'a review tool\'s marker shown as a fenced example', input: { body: describe({ changed: 'The tool wraps its summary like this:\n\n```html\n<!-- This is an auto-generated comment: release notes by a review tool -->\n```' }) }, fails: [] },
+  { name: 'a review tool\'s marker shown in a code span', input: { body: describe({ changed: 'The check looks for `<!-- This is an auto-generated comment` in the description.' }) }, fails: [] },
   { name: 'a sentence that mentions a summary', input: { body: describe({ changed: 'The release page shows a summary by area.\n\n## Summary by area\n\nStill prose, lowercase.' }) }, fails: [] },
   { name: 'a Dependabot pull request without headings', input: { body: 'Bumps actions/checkout from 6 to 7.', user: 'dependabot[bot]', commitAuthor: 'dependabot[bot]', commits: ['Bump actions/checkout\n\nI ran nothing.'] }, fails: [] },
   { name: 'a revert made by GitHub\'s button', input: { body: 'Reverts owner/repo#12', ref: 'revert-12-fix/rounding' }, fails: [] },
@@ -105,6 +107,8 @@ const cases = [
   { name: 'a score from the run', input: { body: describe({ changed: 'The third concept (32/40) is the highest so far.' }) }, fails: ['reports a score from the run'] },
   { name: 'session narration', input: { body: describe({ changed: 'This round fixes the contrast found in the fifth review.' }) }, fails: ['narrates the session'] },
   { name: 'an open checkbox', input: { body: describe({ changed: 'Round half up.\n\n- [ ] Rename the deployment' }) }, fails: ['has an unfinished task: "- [ ] Rename the deployment"'] },
+  { name: 'an open checkbox with a plus marker', input: { body: describe({ changed: 'Round half up.\n\n+ [ ] Rename the deployment' }) }, fails: ['has an unfinished task: "+ [ ] Rename the deployment"'] },
+  { name: 'an open checkbox in a numbered list', input: { body: describe({ changed: 'Round half up.\n\n1. [ ] Rename the deployment' }) }, fails: ['has an unfinished task: "1. [ ] Rename the deployment"'] },
   { name: 'a to-do list', input: { body: describe({ changed: 'Round half up.\n\n**Next steps:** wire up the export.' }) }, fails: ['lists unfinished work'] },
   { name: 'a merge-order note', input: { body: describe({ why: 'Stacked on #12, so merge that first.' }) }, fails: ['has a merge-order note outside How to verify'] },
 
