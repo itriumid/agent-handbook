@@ -78,6 +78,21 @@ When a free application offers palettes:
 - **Credit the source.** Name the palette it comes from and link to it, in the application's
   README.
 
+## Terminal colors
+
+Our terminal and editor themes (the Rhodonite Ghostty themes, the
+[Rhodonite editor theme](https://github.com/itriumid/vscode-theme-rhodonite),
+[Deskmate for Herdr](https://github.com/itriumid/felterra-deskmate-herdr)) take Rhodonite's
+sixteen terminal colors from `@itrium/palettes`. Every one reaches 4.5:1 on the background except
+two, which are background shades by convention: black on dark, white on light.
+
+- **Quiet text is bright black, never white.** Anything we make that runs in a terminal draws
+  secondary text in bright black (ANSI 8), which reads in both modes. White, dimmed or not, reads
+  on dark and all but disappears on light.
+- **Programs that assume a dark background fade on light**, for the same reason. Their themes
+  say how to fix each one (Claude Code's `dark-ansi` is the one met most): see
+  [the palettes README](https://github.com/itriumid/palettes#white-black-and-programs-that-assume-a-dark-background).
+
 ## Typeface
 
 Our sites (itrium.id, flint.itrium.id, amber.itrium.id) set text in
