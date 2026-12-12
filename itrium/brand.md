@@ -86,9 +86,11 @@ Our terminal and editor themes (the Rhodonite Ghostty themes, the
 sixteen terminal colors from `@itrium/palettes`. Every one reaches 4.5:1 on the background except
 two, which are background shades by convention: black on dark, white on light.
 
-- **Quiet text is bright black, never white.** Anything we make that runs in a terminal draws
-  secondary text in bright black (ANSI 8), which reads in both modes. White, dimmed or not, reads
-  on dark and all but disappears on light.
+- **Quiet text is never white.** White, dimmed or not, reads on dark and all but disappears on
+  light. Anything we make that runs in a terminal draws secondary text in bright black (ANSI 8),
+  which Rhodonite's themes keep at 4.5:1 in both modes. Under someone else's theme we can't vouch
+  for any color (One Dark's bright black is 2.7:1 on its background), so keep a way to read it
+  there: the default foreground, or a setting for the color.
 - **Programs that assume a dark background fade on light**, for the same reason. Their themes
   say how to fix each one (Claude Code's `dark-ansi` is the one met most): see
   [the palettes README](https://github.com/itriumid/palettes#white-black-and-programs-that-assume-a-dark-background).
